@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סיגמא קלאריטי - טופס הפניית לקוח</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Assistant', sans-serif; background-color: #f3f4f6; color: #1f2937; margin: 0; padding: 0; }
+        .form-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+        .brand-gold { color: #b59449; }
+        .text-brand-blue { color: #0f0d39; }
+        .bg-brand-blue { background-color: #0f0d39; }
+        .border-brand-blue { border-color: #0f0d39; }
+        
+        .loader { border: 3px solid #f3f3f3; border-top: 3px solid #b59449; border-radius: 50%; width: 18px; height: 18px; animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .hidden-force { display: none !important; }
+        .visible-force { display: block !important; }
+        
+        input, select, textarea {
+            border: 1px solid #d1d5db;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            background-color: #ffffff;
+            transition: all 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #b59449;
+            box-shadow: 0 0 0 2px rgba(181, 148, 73, 0.1);
+            outline: none;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-12">
+
+    <main class="container mx-auto px-4 max-w-4xl">
+        <div class="bg-white rounded-xl overflow-hidden form-shadow">
+            
+            <div class="bg-brand-blue py-10 px-8 text-center border-b-4 border-brand-gold">
+                <h1 class="text-4xl font-bold text-white mb-2">סיגמא קלאריטי בית השקעות</h1>
+                <p class="text-white text-opacity-80 text-lg font-light">טופס הפניית ליד</p>
+            </div>
+
+            <div id="contentWrapper">
+                <form id="leadForm" class="p-8 md:p-12 space-y-10">
+                    <h2 class="text-2xl font-bold border-b pb-4 text-brand-blue text-center">פרטי הפניייה חדשה</h2>
+
+                    <section class="space-y-6">
+                        <h3 class="text-lg font-semibold brand-gold flex items-center">
+                            <span class="ml-2">1.</span> פרטי המפנה
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="referrer_name">שם מלא מפנה *</label>
+                                <input type="text" id="referrer_name" placeholder="הכנס שם מלא" required>
+                            </div>
+                            <div>
+                                <label for="agency">סוכנות / משרד *</label>
+                                <input type="text" id="agency" placeholder="שם הסוכנות" required>
+                            </div>
+                            <div>
+                                <label for="referrer_phone">טלפון *</label>
+                                <input type="tel" id="referrer_phone" placeholder="05X-XXXXXXX" pattern="^05\d[-]?\d{7}$" required dir="ltr">
+                            </div>
+                            <div>
+                                <label for="referrer_email">מייל *</label>
+                                <input type="email" id="referrer_email" placeholder="email@example.com" required dir="ltr">
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-gray-100">
+
+                    <section class="space-y-6">
+                        <h3 class="text-lg font-semibold brand-gold flex items-center">
+                            <span class="ml-2">2.</span> פרטי הלקוח/ה
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="client_name">שם מלא הלקוח/ה *</label>
+                                <input type="text" id="client_name" placeholder="שם הלקוח/ה" required>
+                            </div>
+                            <div>
+                                <label for="client_mobile">טלפון נייד *</label>
+                                <input type="tel" id="client_mobile" placeholder="05X-XXXXXXX" pattern="^05\d[-]?\d{7}$" required dir="ltr">
+                            </div>
+                            <div>
+                                <label for="client_city">עיר</label>
+                                <input type="text" id="client_city" placeholder="עיר מגורים">
+                            </div>
+                            <div>
+                                <label for="client_email">מייל</label>
+                                <input type="email" id="client_email" placeholder="email@example.com" dir="ltr">
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <label class="font-bold mb-4">האם הלקוח/ה עונה להגדרת לקוח כשיר?</label>
+                            <div class="flex gap-8 mt-2">
+                                <label class="flex items-center cursor-pointer font-normal">
+                                    <input type="radio" name="qualified_client" value="yes" class="ml-2 w-4 h-4"> 
+                                    <span>כן</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer font-normal">
+                                    <input type="radio" name="qualified_client" value="no" checked class="ml-2 w-4 h-4"> 
+                                    <span>לא</span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-gray-100">
+
+                    <section class="space-y-6">
+                        <h3 class="text-lg font-semibold brand-gold flex items-center">
+                            <span class="ml-2">3.</span> פרטי ההשקעה
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="investment_amount">סכום השקעה צפוי *</label>
+                                <select id="investment_amount" required>
+                                    <option value="">בחר סכום...</option>
+                                    <option value="300k-500k">300,000 - 500,000 ₪</option>
+                                    <option value="500k-1m">500,000 - 1,000,000 ₪</option>
+                                    <option value="1m-3m">1,000,000 - 3,000,000 ₪</option>
+                                    <option value="3m-plus">מעל 3,000,000 ₪</option>
+                                    <option value="200k-usd-plus">החל מ-200,000 $</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="investment_product">מוצר השקעה *</label>
+                                <select id="investment_product" required>
+                                    <option value="">בחר מוצר...</option>
+                                    <option value="ניהול תיק מקומי">ניהול תיק מקומי</option>
+                                    <option value="ניהול תיק גלובלי">ניהול תיק גלובלי</option>
+                                    <option value="ניהול תיק מוגן">ניהול תיק מוגן</option>
+                                    <option value="ניהול תיק קרנות גידור">ניהול תיק קרנות גידור</option>
+                                    <option value="אחר">אחר</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <label class="font-bold mb-4">האם את/ה מעוניין/ת להשתתף בפגישה?</label>
+                            <div class="flex flex-col gap-3 mt-2">
+                                <label class="flex items-center cursor-pointer font-normal">
+                                    <input type="radio" name="referrer_participation" value="yes" checked class="ml-2 w-4 h-4"> 
+                                    <span>כן</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer font-normal">
+                                    <input type="radio" name="referrer_participation" value="no" class="ml-2 w-4 h-4"> 
+                                    <span>לא</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer font-normal">
+                                    <input type="radio" name="referrer_participation" value="cc_only" class="ml-2 w-4 h-4"> 
+                                    <span>לא, מספיק לי להיות מוכותב/ת במייל</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client_description">רקע נוסף ומטרות הלקוח/ה</label>
+                            <textarea id="client_description" rows="5" placeholder="פרט כאן מידע רלוונטי..."></textarea>
+                        </div>
+                    </section>
+
+                    <div class="pt-8">
+                        <button type="submit" id="submitBtn" class="w-full bg-brand-blue text-white font-bold py-5 rounded-xl text-xl shadow-lg hover:bg-opacity-95 transition-all">
+                            שלח הפניה להמשך תיאום פגישה
+                        </button>
+                    </div>
+                </form>
+
+                <div id="successMessage" class="hidden-force p-16 text-center">
+                    <div class="bg-green-100 text-green-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">✓</div>
+                    <h2 class="text-3xl font-bold mb-4 text-brand-blue">ההפנייה התקבלה בהצלחה!</h2>
+                    <p class="text-gray-600 mb-10 text-lg">פנייתך הועברה להמשך תיאום פגישה</p>
+                    <button onclick="window.location.reload()" class="bg-brand-blue text-white px-8 py-3 rounded-lg font-bold shadow hover:bg-opacity-90 transition">שלח הפנייה נוספת</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAzxvCzg_1Ry2E060ychdTmOSg9eKi5UZA",
+            authDomain: "sigma-portal-c5278.firebaseapp.com",
+            projectId: "sigma-portal-c5278",
+            storageBucket: "sigma-portal-c5278.firebasestorage.app",
+            messagingSenderId: "364690891158",
+            appId: "1:364690891158:web:3535538ff2865767857db7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const form = document.getElementById('leadForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerText;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loader ml-2"></span> שומר נתונים...';
+
+            try {
+                await addDoc(collection(db, 'leads'), {
+                    referrer: {
+                        name: document.getElementById('referrer_name').value,
+                        agency: document.getElementById('agency').value,
+                        phone: document.getElementById('referrer_phone').value,
+                        email: document.getElementById('referrer_email').value,
+                        participation: document.querySelector('input[name="referrer_participation"]:checked').value
+                    },
+                    client: {
+                        name: document.getElementById('client_name').value,
+                        mobile: document.getElementById('client_mobile').value,
+                        city: document.getElementById('client_city').value,
+                        email: document.getElementById('client_email').value,
+                        qualified: document.querySelector('input[name="qualified_client"]:checked').value
+                    },
+                    investment: {
+                        amount: document.getElementById('investment_amount').value,
+                        product: document.getElementById('investment_product').value,
+                        description: document.getElementById('client_description').value
+                    },
+                    timestamp: serverTimestamp()
+                });
+
+                form.classList.add('hidden-force');
+                successMessage.classList.remove('hidden-force');
+                successMessage.classList.add('visible-force');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.error("Error:", err);
+                alert("שגיאה בשמירת הנתונים. וודאי שה-Rules ב-Firestore פתוחים.");
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            }
+        };
+    </script>
+</body>
+</html>

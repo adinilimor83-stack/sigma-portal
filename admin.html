@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול לידים - סיגמא קלאריטי</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --sigma-blue: #0f0d39; --sigma-gold: #b59449; }
+        body { font-family: 'Assistant', sans-serif; background-color: #f3f4f6; }
+        .bg-brand-blue { background-color: var(--sigma-blue); }
+        .border-brand-gold { border-color: var(--sigma-gold); }
+        .text-brand-blue { color: var(--sigma-blue); }
+        th { background: #f9fafb; padding: 12px; text-align: right; color: var(--sigma-blue); font-weight: bold; border-bottom: 2px solid #e5e7eb; }
+        td { padding: 12px; border-bottom: 1px solid #eee; font-size: 14px; }
+        tr:hover { background-color: #f0f4f8; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="bg-brand-blue text-white p-6 shadow-lg border-b-4 border-brand-gold">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">SIGMA CLARITY | לוח בקרה מנהל</h1>
+            <div id="leadsCount" class="bg-white bg-opacity-10 px-4 py-2 rounded-full border border-white border-opacity-20 text-sm">
+                טוען נתונים...
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto py-8 px-4">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-brand-blue">רשימת הפניות חדשות</h2>
+            <button onclick="exportToExcel()" class="bg-brand-blue text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition shadow-md">
+                📥 ייצוא לאקסל
+            </button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-xl overflow-hidden overflow-x-auto">
+            <table id="leadsTable">
+                <thead>
+                    <tr>
+                        <th>תאריך</th>
+                        <th>שעה</th>
+                        <th>שם המפנה</th>
+                        <th>סוכנות</th>
+                        <th>שם הלקוח</th>
+                        <th>טלפון לקוח</th>
+                        <th>סכום השקעה</th>
+                        <th>מוצר</th>
+                        <th>מעוניין בפגישה?</th>
+                        <th>הערות</th>
+                    </tr>
+                </thead>
+                <tbody id="leadsBody">
+                    <tr><td colspan="10" class="text-center py-20 text-gray-500">מחפש הפניות...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAzxvCzg_1Ry2E060ychdTmOSg9eKi5UZA",
+            authDomain: "sigma-portal-c5278.firebaseapp.com",
+            projectId: "sigma-portal-c5278",
+            storageBucket: "sigma-portal-c5278.firebasestorage.app",
+            messagingSenderId: "364690891158",
+            appId: "1:364690891158:web:3535538ff2865767857db7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const q = query(collection(db, "leads"), orderBy("timestamp", "desc"));
+        
+        onSnapshot(q, (snapshot) => {
+            const tbody = document.getElementById('leadsBody');
+            const countDisplay = document.getElementById('leadsCount');
+            tbody.innerHTML = '';
+            
+            if (snapshot.empty) {
+                tbody.innerHTML = '<tr><td colspan="10" class="text-center py-10">אין הפניות במערכת</td></tr>';
+                countDisplay.innerText = "סה\"כ לידים: 0";
+                return;
+            }
+
+            countDisplay.innerText = `סה"כ לידים: ${snapshot.size}`;
+
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                const timestamp = data.timestamp?.toDate() || new Date();
+                
+                // הפרדה לתאריך ושעה
+                const dateStr = timestamp.toLocaleDateString('he-IL');
+                const timeStr = timestamp.toLocaleTimeString('he-IL', {hour: '2-digit', minute:'2-digit'});
+                
+                const row = `
+                    <tr>
+                        <td class="font-bold whitespace-nowrap">${dateStr}</td>
+                        <td class="text-gray-600">${timeStr}</td>
+                        <td>${data.referrer?.name || '-'}</td>
+                        <td>${data.referrer?.agency || '-'}</td>
+                        <td class="text-brand-blue font-semibold">${data.client?.name || '-'}</td>
+                        <td dir="ltr">${data.client?.mobile || '-'}</td>
+                        <td>${data.investment?.amount || '-'}</td>
+                        <td>${data.investment?.product || '-'}</td>
+                        <td>${data.referrer?.participation === 'yes' ? '✅ כן' : (data.referrer?.participation === 'no' ? '❌ לא' : '📧 מייל')}</td>
+                        <td class="max-w-xs truncate">${data.investment?.description || '-'}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        });
+
+        window.exportToExcel = function() {
+            let csv = "\uFEFF";
+            document.querySelectorAll("table tr").forEach(row => {
+                const rowData = Array.from(row.querySelectorAll("td, th")).map(c => `"${c.innerText.replace(/"/g, '""')}"`).join(",");
+                csv += rowData + "\r\n";
+            });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            link.download = `Sigma_Report.csv`;
+            link.click();
+        };
+    </script>
+</body>
+</html>
